@@ -8,10 +8,9 @@ public class IncidentLogger
 
         System.out.println("Security Incident Logger");
 
-        scanner.close();
-        String answer = "yes";
+        String reply = "yes";
 
-        while (answer.equals("yes"))
+        while (reply.equals("yes"))
         {
             System.out.println();
             System.out.println("Select an option:");
@@ -30,9 +29,35 @@ public class IncidentLogger
                 System.out.print("Enter your choice (1-3): ");
                 choice = scanner.nextInt();
                 scanner.nextLine();
-                
-                scanner.close();
+            }
+
+            if (choice == 1)
+            {
+                System.out.println("Add incident:");
+            }
+            else if (choice == 2)
+            {
+                System.out.println("View incidents:");
+            }
+            else if (choice == 3)
+            {
+                reply = "no";
+            }
+
+            if (choice != 3)
+            {
+                System.out.print("Return to the menu?");
+                reply = scanner.nextLine();
+
+                while (!reply.equals("Yes") && !reply.equals("No"))
+                {
+                    System.out.print("Please enter 'Yes' or 'No'");
+                    reply = scanner.nextLine();
+                }
             }
         }
+
+        System.out.println("The program will now close.");
+        scanner.close();
     }
 }
