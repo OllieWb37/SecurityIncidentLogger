@@ -12,21 +12,30 @@ public class IncidentLogger
 
         while (reply.equals("yes"))
         {
-            System.out.println();
+            System.out.println("-----------------------");
             System.out.println("Select an option:");
             System.out.println();
             System.out.println("1. Log a new incident");
             System.out.println("2. View logged incidents");
-            System.out.println("3. Exit");
+            System.out.println("3. Search incidents");
+            System.out.println("4. Exit");
 
-            System.out.print("Enter your choice (1-3): ");
-            int choice = scanner.nextInt();
-            scanner.nextLine();
-
-            while (choice < 1 || choice > 3)
+            System.out.print("Enter your choice (1-4): ");
+            
+            while (!scanner.hasNextInt())
             {
-                System.out.println(choice + " is not a valid option. Please enter a number between 1 and 3.");
-                System.out.print("Enter your choice (1-3): ");
+                System.out.println("Invalid input. Please enter a number between 1 and 4.");
+                scanner.nextLine();
+                System.out.print("Enter choice: ");
+            }
+            
+            
+            scanner.nextLine();
+            
+            while (choice < 1 || choice > 4)
+            {
+                System.out.println(choice + " is not a valid option. Please enter a number between 1 and 4.");
+                System.out.print("Enter your choice (1-4): ");
                 choice = scanner.nextInt();
                 scanner.nextLine();
             }
@@ -41,17 +50,21 @@ public class IncidentLogger
             }
             else if (choice == 3)
             {
+                System.out.println("Search incidents:");
+            }
+            else if (choice == 4)
+            {
                 reply = "no";
             }
 
-            if (choice != 3)
+            if (choice != 4)
             {
-                System.out.print("Return to the menu?");
+                System.out.print("Return to the menu? ");
                 reply = scanner.nextLine();
 
                 while (!reply.equals("Yes") && !reply.equals("No"))
                 {
-                    System.out.print("Please enter 'Yes' or 'No'");
+                    System.out.print("Please enter 'Yes' or 'No' ");
                     reply = scanner.nextLine();
                 }
             }
