@@ -6,17 +6,18 @@ public class IncidentLogger
     {
         Scanner scanner = new Scanner(System.in);
 
-        int[] incidentIds = new int[100];
-        String[] incidentTypes = new String[100];
-        String[] incidentSeverities = new String[100];
-        String[] incidentDates = new String[100];
-        String[] incidentStatuses = new String[100];
+        int[] incidentIds = new int[5];
+        String[] incidentTypes = new String[5];
+        String[] incidentSeverities = new String[5];
+        String[] incidentDates = new String[5];
+        String[] incidentStatuses = new String[5];
         int incidentCount = 0;
 
         System.out.println("Security Incident Logger");
         System.out.println("------------------------");
         System.out.println("Before the program can be accessed, you are required to provide some further details.");
 
+        System.out.println();
         System.out.print("Please enter your full name: ");
         String fullName = scanner.nextLine();
 
@@ -41,27 +42,18 @@ public class IncidentLogger
             System.out.println("3. Search incidents");
             System.out.println("4. Exit");
 
+            System.out.println();
             System.out.print("Enter your choice (1-4): ");
+            String choice = scanner.nextLine();
             
-            while (!scanner.hasNextInt())
+            while (!choice.equals("1") && !choice.equals("2") && !choice.equals("3") && !choice.equals("4"))
             {
                 System.out.println("Invalid input. Please enter a number between 1 and 4.");
-                scanner.nextLine();
                 System.out.print("Enter choice: ");
+                choice = scanner.nextLine();
             }
             
-            int choice = scanner.nextInt();
-            scanner.nextLine();
-            
-            while (choice < 1 || choice > 4)
-            {
-                System.out.println(choice + " is not a valid option. Please enter a number between 1 and 4.");
-                System.out.print("Enter your choice (1-4): ");
-                choice = scanner.nextInt();
-                scanner.nextLine();
-            }
-
-            if (choice == 1)
+            if (choice.equals("1"))
             {
                 if (incidentCount < incidentTypes.length)
                 {
@@ -70,24 +62,25 @@ public class IncidentLogger
                 }
                 else
                 {
+                    System.out.println();
                     System.out.println("Incident log is full.");
                 }
             }
-            else if (choice == 2)
+            else if (choice.equals("2"))
             {
-                System.out.println("View incidents:");
+                displayIncidents(incidentIds, incidentTypes, incidentSeverities, incidentDates, incidentStatuses, incidentCount);
             }
-            else if (choice == 3)
+            else if (choice.equals("3"))
             {
                 System.out.println("Search incidents:");
             }
-            else if (choice == 4)
+            else if (choice.equals("4"))
             {
                 reply = "no";
             }
-
-            if (choice != 4)
+            if (!choice.equals("4"))
             {
+                System.out.println();
                 System.out.print("Return to the menu? ");
                 reply = scanner.nextLine();
 
@@ -102,9 +95,9 @@ public class IncidentLogger
         System.out.println("The program will now close.");
         scanner.close();
     }
-
-private static void addIncident(Scanner scanner, int[] incidentIds, String[] incidentTypes, String[] incidentSeverities, String[] incidentDates, String[] incidentStatuses, int incidentCount)
-{
+    
+    private static void addIncident(Scanner scanner, int[] incidentIds, String[] incidentTypes, String[] incidentSeverities, String[] incidentDates, String[] incidentStatuses, int incidentCount)
+    {
         incidentIds[incidentCount] = incidentCount + 1;
         incidentTypes[incidentCount] = readInput(scanner, "Incident type: ");
         
@@ -127,7 +120,35 @@ private static void addIncident(Scanner scanner, int[] incidentIds, String[] inc
 
     System.out.println("Incident successfully logged with ID: " + incidentIds[incidentCount] + ".");
 }
+private static void displayIncidents(int[] incidentIds, String[] incidentTypes, String[] incidentSeverities, String[] incidentDates, String[] incidentStatuses, int incidentCount)
+{
+    if (incidentCount == 0)
+    {
+        System.out.println("No incidents have been logged.");
+    }
+    else
+    {
+        System.out.println();
+        System.out.println("Logged Incidents:");
+        
+        for (int i = 0; i < incidentCount; i++)
+        {
+            System.out.println("-----------------");
+            System.out.println("ID: " + incidentIds[i]);
+            System.out.println();
+            System.out.println(" | Type: " + incidentTypes[i]);
+            System.out.println(" | Severity: " + incidentSeverities[i]);
+            System.out.println(" | Date: " + incidentDates[i]);
+            System.out.println(" | Status: " + incidentStatuses[i]);
+            System.out.println();
 
+            if (incidentSeverities[i].equals("Critical"))
+            {
+                System.out.println(" | CRITICAL PRIORITY: This incident is marked as Critical. Immediate attention is required.");
+            }
+        }
+    }
+}
 private static String readInput(Scanner scanner, String prompt)
 {
     System.out.print(prompt);
@@ -135,7 +156,7 @@ private static String readInput(Scanner scanner, String prompt)
 
     while (input.length() == 0)
     {
-        System.out.print("This cannot be left blank. Please enter a value: " + prompt);
+        System.out.print("This cannot be left blank. Please enter a value: " );
         input = scanner.nextLine();
     }
     
