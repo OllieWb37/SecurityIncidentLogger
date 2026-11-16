@@ -25,14 +25,21 @@ public class IncidentLogger
         String companyName = scanner.nextLine();
         
         System.out.print("How many years have you worked for " + companyName + "? ");
-        String yearsWorked = scanner.nextLine();
+        int yearsWorked = scanner.nextInt();
+        scanner.nextLine();
+
+        String yearWord = "years";
+        if (yearsWorked == 1)
+        {
+            yearWord = "year";
+        }
         
         System.out.println();
-        System.out.println("You have been working at " + companyName + " for " + yearsWorked + " years. " + "The required information has been successfully gathered. Welcome to the program " + fullName + ".");
+        System.out.println("You have been working at " + companyName + " for " + yearsWorked + " " + yearWord + ". " + "The required information has been successfully gathered. Welcome to the program " + fullName + ".");
         
         String reply = "yes";
 
-        while (reply.equalsIgnoreCase("yes"))
+        while (reply.equals("yes") || reply.equals("Yes"))
         {
             System.out.println();
             System.out.println("Please see below the menu options and select from the list:");
@@ -72,7 +79,7 @@ public class IncidentLogger
             }
             else if (choice.equals("3"))
             {
-                System.out.println("Search incidents:");
+                searchByType(scanner, incidentIds, incidentTypes, incidentSeverities, incidentDates, incidentStatuses, incidentCount);
             }
             else if (choice.equals("4"))
             {
@@ -80,11 +87,10 @@ public class IncidentLogger
             }
             if (!choice.equals("4"))
             {
-                System.out.println();
                 System.out.print("Return to the menu? ");
                 reply = scanner.nextLine();
 
-                while (!reply.equals("Yes") && !reply.equals("No"))
+                while (!reply.equals("Yes") && !reply.equals("No") && !reply.equals("yes") && !reply.equals("no"))
                 {
                     System.out.print("Please enter 'Yes' or 'No' ");
                     reply = scanner.nextLine();
@@ -104,10 +110,10 @@ public class IncidentLogger
         System.out.print("Severity (Low, Medium, High, Critical): ");
         incidentSeverities[incidentCount] = scanner.nextLine();
         
-        while (!incidentSeverities[incidentCount].equalsIgnoreCase("Low") &&
-        !incidentSeverities[incidentCount].equalsIgnoreCase("Medium") &&
-        !incidentSeverities[incidentCount].equalsIgnoreCase("High") &&
-        !incidentSeverities[incidentCount].equalsIgnoreCase("Critical"))
+        while (!incidentSeverities[incidentCount].equals("Low") &&
+        !incidentSeverities[incidentCount].equals("Medium") &&
+        !incidentSeverities[incidentCount].equals("High") &&
+        !incidentSeverities[incidentCount].equals("Critical"))
     {
         System.out.println("Invalid input. Please enter Low, Medium, High, or Critical.");
         System.out.print("Severity (Low, Medium, High, Critical): ");
@@ -133,6 +139,13 @@ private static void displayIncidents(int[] incidentIds, String[] incidentTypes, 
         
         for (int i = 0; i < incidentCount; i++)
         {
+            displayOneIncident(incidentIds, incidentTypes, incidentSeverities, incidentDates, incidentStatuses, i);
+        }
+    }
+}
+
+private static void displayOneIncident(int[] incidentIds, String[] incidentTypes, String[] incidentSeverities, String[] incidentDates, String[] incidentStatuses, int i)
+{
             System.out.println("-----------------");
             System.out.println("ID: " + incidentIds[i]);
             System.out.println();
@@ -146,9 +159,36 @@ private static void displayIncidents(int[] incidentIds, String[] incidentTypes, 
             {
                 System.out.println(" | CRITICAL PRIORITY: This incident is marked as Critical. Immediate attention is required.");
             }
+
+            System.out.println();
         }
-    }
-}
+
+        private static void searchByType(Scanner scanner, int[] incidentIds, String[] incidentTypes, String[] incidentSeverities, String[] incidentDates, String[] incidentStatuses, int incidentCount)
+        {
+            if (incidentCount == 0)
+            {
+                System.out.println("No incidents have been logged.");
+            }
+            else
+            {
+                String searchType = readInput(scanner, "Enter an incident type to search for: ");
+                boolean found = false;
+                
+                for (int i = 0; i < incidentCount; i++)
+                    {
+                        if (incidentTypes[i].equals(searchType))
+                            {
+                                displayOneIncident(incidentIds, incidentTypes, incidentSeverities, incidentDates, incidentStatuses, i);
+                                found = true;
+                            }
+                    }
+                    if (!found)
+                        {
+                            System.out.println("No incidents found with the type: " + searchType);
+                        }
+            }
+        }
+
 private static String readInput(Scanner scanner, String prompt)
 {
     System.out.print(prompt);
