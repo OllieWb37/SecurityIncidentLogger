@@ -25,6 +25,7 @@ public class IncidentLogger
         String companyName = scanner.nextLine();
         
         System.out.print("How many years have you worked for " + companyName + "? ");
+        
         int yearsWorked = scanner.nextInt();
         scanner.nextLine();
 
@@ -35,7 +36,7 @@ public class IncidentLogger
         }
         
         System.out.println();
-        System.out.println("You have been working at " + companyName + " for " + yearsWorked + " " + yearWord + ". " + "The required information has been successfully gathered. Welcome to the program " + fullName + ".");
+        System.out.println("You have been working at " + companyName + " for " + yearsWorked + " " + yearWord + ". " + "User information has been successfully verified. Welcome to the program " + fullName + ".");
         
         String reply = "yes";
 
@@ -70,7 +71,7 @@ public class IncidentLogger
                 else
                 {
                     System.out.println();
-                    System.out.println("Incident log is full.");
+                    System.out.println("Incident log is full. No more incidents can be logged.");
                 }
             }
             else if (choice.equals("2"))
@@ -98,7 +99,7 @@ public class IncidentLogger
             }
         }
 
-        System.out.println("The program will now close.");
+        System.out.println("User successfully logged out. Thank you for using the Security Incident Logger.");
         scanner.close();
     }
     
@@ -110,10 +111,7 @@ public class IncidentLogger
         System.out.print("Severity (Low, Medium, High, Critical): ");
         incidentSeverities[incidentCount] = scanner.nextLine();
         
-        while (!incidentSeverities[incidentCount].equals("Low") &&
-        !incidentSeverities[incidentCount].equals("Medium") &&
-        !incidentSeverities[incidentCount].equals("High") &&
-        !incidentSeverities[incidentCount].equals("Critical"))
+        while (!incidentSeverities[incidentCount].equals("Low") && !incidentSeverities[incidentCount].equals("low") &&!incidentSeverities[incidentCount].equals("Medium") && !incidentSeverities[incidentCount].equals("medium") && !incidentSeverities[incidentCount].equals("High") && !incidentSeverities[incidentCount].equals("high") &&!incidentSeverities[incidentCount].equals("Critical") && !incidentSeverities[incidentCount].equals("critical"))
     {
         System.out.println("Invalid input. Please enter Low, Medium, High, or Critical.");
         System.out.print("Severity (Low, Medium, High, Critical): ");
@@ -153,9 +151,8 @@ private static void displayOneIncident(int[] incidentIds, String[] incidentTypes
             System.out.println(" | Severity: " + incidentSeverities[i]);
             System.out.println(" | Date: " + incidentDates[i]);
             System.out.println(" | Status: " + incidentStatuses[i]);
-            System.out.println();
 
-            if (incidentSeverities[i].equals("Critical"))
+            if (incidentSeverities[i].equals("Critical") || incidentSeverities[i].equals("critical"))
             {
                 System.out.println(" | CRITICAL PRIORITY: This incident is marked as Critical. Immediate attention is required.");
             }
@@ -176,7 +173,7 @@ private static void displayOneIncident(int[] incidentIds, String[] incidentTypes
                 
                 for (int i = 0; i < incidentCount; i++)
                     {
-                        if (incidentTypes[i].equals(searchType))
+                        if (incidentTypes[i].toLowerCase().equals(searchType.toLowerCase()))
                             {
                                 displayOneIncident(incidentIds, incidentTypes, incidentSeverities, incidentDates, incidentStatuses, i);
                                 found = true;
