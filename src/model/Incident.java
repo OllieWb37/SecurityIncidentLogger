@@ -1,3 +1,4 @@
+
 public class Incident 
 {
     private int id;
@@ -15,6 +16,30 @@ public class Incident
         this.status = status;
     }
 
+    public int getID()
+    {
+        return id;
+    }
+
+    public String getType()
+    {
+        return type;
+    }
+
+    public String getSeverity()
+    {
+        return severity;
+    }
+
+    public String getDate()
+    {
+        return date;
+    }
+
+    public String getStatus()
+    {
+        return status;
+    }
     public String toString()
     {
         return "ID: " + id + " | Type: " + type + " | Severity: " + severity + " | Date: " + date + " | Status: " + status;
