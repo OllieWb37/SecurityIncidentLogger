@@ -1,6 +1,7 @@
 package app;
 
 import java.util.Scanner;
+import model.Incident;
 
 public class IncidentLogger
 {
@@ -8,11 +9,7 @@ public class IncidentLogger
     {
         Scanner scanner = new Scanner(System.in);
 
-        int[] incidentIds = new int[5];
-        String[] incidentTypes = new String[5];
-        String[] incidentSeverities = new String[5];
-        String[] incidentDates = new String[5];
-        String[] incidentStatuses = new String[5];
+        Incident[] incidents = new Incident[5];
         int incidentCount = 0;
 
         System.out.println("Security Incident Logger");
@@ -65,9 +62,9 @@ public class IncidentLogger
             
             if (choice.equals("1"))
             {
-                if (incidentCount < incidentTypes.length)
+                if (incidentCount < incidents.length)
                 {
-                    addIncident(scanner, incidentIds, incidentTypes, incidentSeverities, incidentDates, incidentStatuses, incidentCount);
+                    addIncident(scanner, incidents, incidentCount);
                     incidentCount++;
                 }
                 else
@@ -78,11 +75,11 @@ public class IncidentLogger
             }
             else if (choice.equals("2"))
             {
-                displayIncidents(incidentIds, incidentTypes, incidentSeverities, incidentDates, incidentStatuses, incidentCount);
+                displayIncidents(incidents, incidentCount);
             }
             else if (choice.equals("3"))
             {
-                searchByType(scanner, incidentIds, incidentTypes, incidentSeverities, incidentDates, incidentStatuses, incidentCount);
+                searchByType(scanner, incidents, incidentCount);
             }
             else if (choice.equals("4"))
             {
@@ -105,28 +102,29 @@ public class IncidentLogger
         scanner.close();
     }
     
-    private static void addIncident(Scanner scanner, int[] incidentIds, String[] incidentTypes, String[] incidentSeverities, String[] incidentDates, String[] incidentStatuses, int incidentCount)
+    private static void addIncident(Scanner scanner, Incident[] incidents, int incidentCount)
     {
-        incidentIds[incidentCount] = incidentCount + 1;
-        incidentTypes[incidentCount] = readInput(scanner, "Incident type: ");
+        int id = incidentCount + 1;
+        String type = readInput(scanner, "Incident type: ");
         
         System.out.print("Severity (Low, Medium, High, Critical): ");
-        incidentSeverities[incidentCount] = scanner.nextLine();
+        String severity = scanner.nextLine();
         
-        while (!incidentSeverities[incidentCount].equals("Low") && !incidentSeverities[incidentCount].equals("low") &&!incidentSeverities[incidentCount].equals("Medium") && !incidentSeverities[incidentCount].equals("medium") && !incidentSeverities[incidentCount].equals("High") && !incidentSeverities[incidentCount].equals("high") &&!incidentSeverities[incidentCount].equals("Critical") && !incidentSeverities[incidentCount].equals("critical"))
+        while (!severity.equals("Low") && !severity.equals("low") &&!severity.equals("Medium") && !severity.equals("medium") && !severity.equals("High") && !severity.equals("high") &&!severity.equals("Critical") && !severity.equals("critical"))
     {
         System.out.println("Invalid input. Please enter Low, Medium, High, or Critical.");
         System.out.print("Severity (Low, Medium, High, Critical): ");
-        incidentSeverities[incidentCount] = scanner.nextLine();
+        severity = scanner.nextLine();
     }
 
-    incidentDates[incidentCount] = readInput(scanner, "Date (YYYY-MM-DD): ");
+    String date = readInput(scanner, "Date (YYYY-MM-DD): ");
+    String status = readInput(scanner, "Status: ");
 
-    incidentStatuses[incidentCount] = readInput(scanner, "Status: ");
+    incidents[incidentCount] = new Incident(id, type, severity, date, status);
 
-    System.out.println("Incident successfully logged with ID: " + incidentIds[incidentCount] + ".");
+    System.out.println("Incident successfully logged with ID: " + id + ".");
 }
-private static void displayIncidents(int[] incidentIds, String[] incidentTypes, String[] incidentSeverities, String[] incidentDates, String[] incidentStatuses, int incidentCount)
+private static void displayIncidents(Incident[] incidents,int incidentCount)
 {
     if (incidentCount == 0)
     {
@@ -139,22 +137,17 @@ private static void displayIncidents(int[] incidentIds, String[] incidentTypes, 
         
         for (int i = 0; i < incidentCount; i++)
         {
-            displayOneIncident(incidentIds, incidentTypes, incidentSeverities, incidentDates, incidentStatuses, i);
+            displayOneIncident(incidents[i]);
         }
     }
 }
 
-private static void displayOneIncident(int[] incidentIds, String[] incidentTypes, String[] incidentSeverities, String[] incidentDates, String[] incidentStatuses, int i)
+private static void displayOneIncident(Incident incident)
 {
             System.out.println("-----------------");
-            System.out.println("ID: " + incidentIds[i]);
-            System.out.println();
-            System.out.println(" | Type: " + incidentTypes[i]);
-            System.out.println(" | Severity: " + incidentSeverities[i]);
-            System.out.println(" | Date: " + incidentDates[i]);
-            System.out.println(" | Status: " + incidentStatuses[i]);
-
-            if (incidentSeverities[i].equals("Critical") || incidentSeverities[i].equals("critical"))
+            System.out.println(incident);
+         
+            if (incident.getSeverity().equals("Critical") || incident.getSeverity().equals("critical"))
             {
                 System.out.println(" | CRITICAL PRIORITY: This incident is marked as Critical. Immediate attention is required.");
             }
@@ -162,7 +155,7 @@ private static void displayOneIncident(int[] incidentIds, String[] incidentTypes
             System.out.println();
         }
 
-        private static void searchByType(Scanner scanner, int[] incidentIds, String[] incidentTypes, String[] incidentSeverities, String[] incidentDates, String[] incidentStatuses, int incidentCount)
+        private static void searchByType(Scanner scanner, Incident[] incidents,int incidentCount)
         {
             if (incidentCount == 0)
             {
@@ -175,9 +168,9 @@ private static void displayOneIncident(int[] incidentIds, String[] incidentTypes
                 
                 for (int i = 0; i < incidentCount; i++)
                     {
-                        if (incidentTypes[i].toLowerCase().equals(searchType.toLowerCase()))
+                        if (incidents[i].getType().toLowerCase().equals(searchType.toLowerCase()))
                             {
-                                displayOneIncident(incidentIds, incidentTypes, incidentSeverities, incidentDates, incidentStatuses, i);
+                                displayOneIncident(incidents[i]);
                                 found = true;
                             }
                     }
