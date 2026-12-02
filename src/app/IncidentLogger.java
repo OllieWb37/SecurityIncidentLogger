@@ -23,10 +23,15 @@ public class IncidentLogger
         System.out.print("Where do you work? ");
         String companyName = scanner.nextLine();
         
-        System.out.print("How many years have you worked for " + companyName + "? ");
+        String yearsQuestion = "How many years have you worked for " + companyName + "? ";
+
+        int yearsWorked = readInteger(scanner, yearsQuestion);
         
-        int yearsWorked = scanner.nextInt();
-        scanner.nextLine();
+        while (yearsWorked < 0)
+        {
+            System.out.println("Years worked cannot be negative.");
+            yearsWorked = readInteger(scanner, yearsQuestion);
+        }
 
         String yearWord = "years";
         if (yearsWorked == 1)
@@ -101,6 +106,23 @@ public class IncidentLogger
         System.out.println("User successfully logged out. Thank you for using the Security Incident Logger.");
         scanner.close();
     }
+
+    private static int readInteger(Scanner scanner, String question)
+    {
+        System.out.print(question);
+
+        while (!scanner.hasNextInt())
+        {
+            String invalidInput = scanner.nextLine();
+
+            System.out.println("'" + invalidInput + "' is not a valid input. Please enter a whole number.");
+            System.out.print(question);
+        }
+
+        int number = scanner.nextInt();
+        scanner.nextLine();
+        return number;
+    }
     
     private static void addIncident(Scanner scanner, Incident[] incidents, int incidentCount)
     {
@@ -134,6 +156,7 @@ private static void displayIncidents(Incident[] incidents,int incidentCount)
     {
         System.out.println();
         System.out.println("Logged Incidents:");
+        System.out.println("-----------------");
         
         for (int i = 0; i < incidentCount; i++)
         {
@@ -144,10 +167,9 @@ private static void displayIncidents(Incident[] incidents,int incidentCount)
 
 private static void displayOneIncident(Incident incident)
 {
-            System.out.println("-----------------");
             System.out.println(incident);
          
-            if (incident.getSeverity().equals("Critical") || incident.getSeverity().equals("critical"))
+            if (incident.isCritical())
             {
                 System.out.println(" | CRITICAL PRIORITY: This incident is marked as Critical. Immediate attention is required.");
             }

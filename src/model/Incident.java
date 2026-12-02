@@ -41,8 +41,14 @@ public class Incident
     {
         return status;
     }
+
     public String toString()
     {
-        return "ID: " + id + " | Type: " + type + " | Severity: " + severity + " | Date: " + date + " | Status: " + status;
+        return "ID: " + id +  " - " + "Type: " + type + " | Severity: " + severity + " | Date: " + date + " | Status: " + status;
+    }
+
+    public boolean isCritical()
+    {
+        return severity.equals("Critical") || severity.equals("critical");
     }
 }
