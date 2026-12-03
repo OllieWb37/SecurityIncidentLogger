@@ -51,4 +51,9 @@ public class Incident
     {
         return severity.equals("Critical") || severity.equals("critical");
     }
+
+    public String getPriorityMessage()
+    {
+        return "";
+    }
 }
