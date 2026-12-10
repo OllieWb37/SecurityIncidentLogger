@@ -49,7 +49,18 @@ public class IncidentManager
 
             for (int i = 0; i < incidentCount; i++)
             {
-                displayOneIncident(incidents[i]);
+                if (incidents[i].isCritical() && (incidents[i].getStatus().equals("Open") || incidents[i].getStatus().equals("open") || incidents[i].getStatus().equals("Pending") || incidents[i].getStatus().equals("pending")))
+                {
+                    displayOneIncident(incidents[i]);
+                }
+            }
+
+            for (int i = 0; i < incidentCount; i++)
+            {
+                if (!(incidents[i].isCritical() && (incidents[i].getStatus().equals("Open") || incidents[i].getStatus().equals("open") || incidents[i].getStatus().equals("Pending") || incidents[i].getStatus().equals("pending"))))
+                {
+                    displayOneIncident(incidents[i]);
+                }
             }
         }
     }
@@ -94,5 +105,30 @@ public class IncidentManager
         }
 
         System.out.println();
+    }
+
+    public boolean updateIncidentStatus(int id, String newStatus)
+    {
+        for (int i = 0; i < incidentCount; i++)
+        {
+            if (incidents[i].getID() == id)
+            {
+                incidents[i].setStatus(newStatus);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    public boolean incidentExists(int id)
+    {
+        for (int i = 0; i < incidentCount; i++)
+        {
+            if (incidents[i].getID() == id)
+            {
+                return true;
+            }
+        }
+        return false;
     }
 }

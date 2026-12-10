@@ -40,6 +40,7 @@ public class IncidentManagerTest
 
         check("Search by type returns true for existing type", manager.searchByType("Data breach"));
         check("Search by type returns false for non-existing type", !manager.searchByType("Malware"));
+        check("Search by type ignores capitalisation", manager.searchByType("DATA BREACH"));
     }
 
     static void IncidentManagerRejectsIncidentWhenFull()
@@ -66,6 +67,14 @@ public class IncidentManagerTest
 
         Incident criticalIncident = new CriticalIncident(2, "Malware", "Critical", "2026-12-08", "Open");
 
+        criticalIncident.setStatus("Closed");
+        criticalIncident.setStatus("closed");
+        
+        check("Closed critical incident returns no priority message", criticalIncident.getPriorityMessage().equals(""));
+
+        criticalIncident.setStatus("Open");
+        criticalIncident.setStatus("open");
+
         check("Regular incident returns non-critical message", regularIncident.getPriorityMessage().equals(""));
         check("Critical incident returns critical message", criticalIncident.getPriorityMessage().equals("CRITICAL PRIORITY: This incident is marked as Critical. Immediate attention is required."));
     }
@@ -76,7 +85,19 @@ public class IncidentManagerTest
 
         check ("IncidentManager starts with zero incidents", manager.getIncidentCount() == 0);
         check ("IncidentManager is not full when empty", !manager.isFull());
-        check ("First incident ID is 1 when empty", manager.getNextIncidentID() == 1);
+        check ("Next incident ID will be 1", manager.getNextIncidentID() == 1);
+    }
+
+    static void incidentManagerUpdatesStatus()
+    {
+        IncidentManager manager = new IncidentManager();
+        Incident incident = new Incident(1, "Data breach", "High", "2026-09-12", "Open");
+
+        manager.addIncident(incident);
+
+        check("Incident status updates for an existing ID", manager.updateIncidentStatus(1, "Closed"));
+        check("Updated status is stored", incident.getStatus().equals("Closed"));
+        check("Incident status does not update for a non-existing ID", !manager.updateIncidentStatus(99, "Closed"));
     }
 
     public static void main(String[] args)
@@ -85,12 +106,13 @@ public class IncidentManagerTest
         IncidentManagerSearchesByType();
         IncidentManagerRejectsIncidentWhenFull();
         priorityMessageIsReturnedForCriticalIncident();
-
+        incidentManagerStartsEmpty();
+        incidentManagerUpdatesStatus();
+        
         System.out.println();
         System.out.println(passed + " tests passed, " + failed + " tests failed");
     }
 }
-
 
 
 

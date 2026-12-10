@@ -51,15 +51,16 @@ public class IncidentLogger
             System.out.println("1. Log a new incident");
             System.out.println("2. View logged incidents");
             System.out.println("3. Search incidents by type");
-            System.out.println("4. Exit");
+            System.out.println("4. Update incident status");
+            System.out.println("5. Exit");
 
             System.out.println();
-            System.out.print("Enter your choice (1-4): ");
+            System.out.print("Enter your choice (1-5): ");
             String choice = scanner.nextLine();
             
-            while (!choice.equals("1") && !choice.equals("2") && !choice.equals("3") && !choice.equals("4"))
+            while (!choice.equals("1") && !choice.equals("2") && !choice.equals("3") && !choice.equals("4") && !choice.equals("5"))
             {
-                System.out.println("Invalid input. Please enter a number between 1 and 4.");
+                System.out.println("Invalid input. Please enter a number between 1 and 5.");
                 System.out.print("Enter choice: ");
                 choice = scanner.nextLine();
             }
@@ -74,14 +75,19 @@ public class IncidentLogger
             }
             else if (choice.equals("3"))
             {
-            searchByType(scanner, incidentManager);
+                searchByType(scanner, incidentManager);
             }
             else if (choice.equals("4"))
+            {
+                updateIncidentStatus(scanner, incidentManager);
+            }
+
+            else if (choice.equals("5"))
             {
                 reply = "no";
             }
             
-            if (!choice.equals("4"))
+            if (!choice.equals("5"))
             {
                 System.out.print("Return to the menu? ");
                 reply = scanner.nextLine();
@@ -120,7 +126,7 @@ public class IncidentLogger
             }
             
             String date = readInput(scanner, "Date (YYYY-MM-DD): ");
-            String status = readInput(scanner, "Status: ");
+            String status = readStatus(scanner);
             
             Incident incident;
             
@@ -191,4 +197,46 @@ public class IncidentLogger
 
         return input;
     }
+
+    private static void updateIncidentStatus(Scanner scanner, IncidentManager incidentManager)
+    {
+        if (incidentManager.getIncidentCount() == 0)
+        {
+            System.out.println("No incidents have been logged.");
+        }
+        else
+        {
+            int id = readInteger(scanner, "Enter the ID of the incident to update: ");
+            
+            if (!incidentManager.incidentExists(id))
+            {
+                System.out.println("Incident ID " + id + " not found.");
+            }
+            else
+            {
+                String status = readStatus(scanner);
+
+                if (incidentManager.updateIncidentStatus(id, status))
+                {
+                    System.out.println("Incident ID " + id + " status updated to: " + status);
+                } 
+            }
+        }
+    }
+    
+    private static String readStatus(Scanner scanner)
+    {
+        System.out.print("Status (Open, Pending, Closed): ");
+        String status = scanner.nextLine();
+
+        while (!status.equals("Open") && !status.equals("open") && !status.equals("Pending") && !status.equals("pending") && !status.equals("Closed") && !status.equals("closed"))
+        {
+            System.out.println("Invalid input. Please enter Open, Pending, or Closed.");
+            System.out.print("Status (Open, Pending, Closed): ");
+            status = scanner.nextLine();
+        }
+        
+        return status;
+    }
 }
+    
