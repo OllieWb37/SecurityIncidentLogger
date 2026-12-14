@@ -23,7 +23,7 @@ public class IncidentManagerTest
         }
     }
 
-    static void IncidentManagerAddsIncident()
+    static void incidentManagerAddsIncident()
     {
         IncidentManager manager = new IncidentManager();
         Incident incident = new Incident(1, "Data breach", "High", "2026-04-12", "Open");
@@ -33,7 +33,7 @@ public class IncidentManagerTest
         check ("Next incident ID increases correctly after adding an incident", manager.getNextIncidentID() == 2);
     }
 
-    static void IncidentManagerSearchesByType()
+    static void incidentManagerSearchesByType()
     {
         IncidentManager manager = new IncidentManager();
         manager.addIncident(new Incident(1, "Data breach", "High", "2026-04-12", "Open"));
@@ -43,7 +43,7 @@ public class IncidentManagerTest
         check("Search by type ignores capitalisation", manager.searchByType("DATA BREACH"));
     }
 
-    static void IncidentManagerRejectsIncidentWhenFull()
+    static void incidentManagerRejectsIncidentWhenFull()
     {
         IncidentManager manager = new IncidentManager();
         
@@ -53,7 +53,7 @@ public class IncidentManagerTest
         }
 
         check("IncidentManager is full after adding 5 incidents", manager.isFull());
-        check("IncidentManager rejects adding an incident when full", manager.getIncidentCount() == 5);
+        check("Incident count reaches five after adding five incidents", manager.getIncidentCount() == 5);
 
         Incident sixthIncident = new Incident(6, "Ransomware", "Medium", "2024-10-09", "Closed");
 
@@ -68,12 +68,16 @@ public class IncidentManagerTest
         Incident criticalIncident = new CriticalIncident(2, "Malware", "Critical", "2026-12-08", "Open");
 
         criticalIncident.setStatus("Closed");
-        criticalIncident.setStatus("closed");
-        
         check("Closed critical incident returns no priority message", criticalIncident.getPriorityMessage().equals(""));
-
+        
+        criticalIncident.setStatus("closed");
+        check("Lowercase closed critical incident returns no priority message", criticalIncident.getPriorityMessage().equals(""));
+        
         criticalIncident.setStatus("Open");
+        check("Open critical incident returns no priority message", criticalIncident.getPriorityMessage().equals("CRITICAL PRIORITY: This incident is marked as Critical. Immediate attention is required."));
+
         criticalIncident.setStatus("open");
+        check("Lowercase open critical incident returns no priority message", criticalIncident.getPriorityMessage().equals("CRITICAL PRIORITY: This incident is marked as Critical. Immediate attention is required."));
 
         check("Regular incident returns non-critical message", regularIncident.getPriorityMessage().equals(""));
         check("Critical incident returns critical message", criticalIncident.getPriorityMessage().equals("CRITICAL PRIORITY: This incident is marked as Critical. Immediate attention is required."));
@@ -102,9 +106,9 @@ public class IncidentManagerTest
 
     public static void main(String[] args)
     {
-        IncidentManagerAddsIncident();
-        IncidentManagerSearchesByType();
-        IncidentManagerRejectsIncidentWhenFull();
+        incidentManagerAddsIncident();
+        incidentManagerSearchesByType();
+        incidentManagerRejectsIncidentWhenFull();
         priorityMessageIsReturnedForCriticalIncident();
         incidentManagerStartsEmpty();
         incidentManagerUpdatesStatus();

@@ -16,11 +16,9 @@ public class IncidentLogger
         System.out.println("Before the program can be accessed, you are required to provide some further details.");
 
         System.out.println();
-        System.out.print("Please enter your full name: ");
-        String fullName = scanner.nextLine();
+        String fullName = readInput(scanner, "Please enter your full name: ");
 
-        System.out.print("Where do you work? ");
-        String companyName = scanner.nextLine();
+        String companyName = readInput(scanner, "Where do you work? ");
         
         String yearsQuestion = "How many years have you worked for " + companyName + "? ";
 
@@ -107,25 +105,25 @@ public class IncidentLogger
     private static void addIncident(Scanner scanner, IncidentManager incidentManager)
     {
         if (incidentManager.isFull())    
-    {
+        {
         System.out.println("Incident log is full. No more incidents can be logged.");
-    }
-    else
-    {
-        int id = incidentManager.getNextIncidentID();
-        String type = readInput(scanner, "Incident type: ");
+        }
+        else
+        {
+            int id = incidentManager.getNextIncidentID();
+            String type = readInput(scanner, "Incident type: ");
         
-        System.out.print("Severity (Low, Medium, High, Critical): ");
-        String severity = scanner.nextLine();
+            System.out.print("Severity (Low, Medium, High, Critical): ");
+            String severity = scanner.nextLine();
         
-        while (!severity.equals("Low") && !severity.equals("low") &&!severity.equals("Medium") && !severity.equals("medium") && !severity.equals("High") && !severity.equals("high") &&!severity.equals("Critical") && !severity.equals("critical"))
+            while (!severity.equals("Low") && !severity.equals("low") &&!severity.equals("Medium") && !severity.equals("medium") && !severity.equals("High") && !severity.equals("high") &&!severity.equals("Critical") && !severity.equals("critical"))
             {
                 System.out.println("Invalid input. Please enter Low, Medium, High, or Critical.");
                 System.out.print("Severity (Low, Medium, High, Critical): ");
                 severity = scanner.nextLine();
             }
             
-            String date = readInput(scanner, "Date (YYYY-MM-DD): ");
+            String date = readInput(scanner, "Date: ");
             String status = readStatus(scanner);
             
             Incident incident;
@@ -140,15 +138,15 @@ public class IncidentLogger
             }
 
             if (incidentManager.addIncident(incident))
-                {
-                    System.out.println("Incident successfully logged with ID: " + id + ".");
-                }
-                else
-                {
-                    System.out.println("Incident log is full. No more incidents can be logged.");
-                }
+            {
+                System.out.println("Incident successfully logged with ID: " + id + ".");
+            }
+            else
+            {
+                System.out.println("Incident log is full. No more incidents can be logged.");
             }
         }
+    }
 
     private static void searchByType(Scanner scanner, IncidentManager incidentManager)
     {
@@ -189,13 +187,13 @@ public class IncidentLogger
         System.out.print(prompt);
         String input = scanner.nextLine();
 
-        while (input.length() == 0)
+        while (input.trim().length() == 0)
         {
             System.out.print("This cannot be left blank. Please enter a value: ");
             input = scanner.nextLine();
         }
 
-        return input;
+        return input.trim();
     }
 
     private static void updateIncidentStatus(Scanner scanner, IncidentManager incidentManager)
