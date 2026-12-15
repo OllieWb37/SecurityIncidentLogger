@@ -106,10 +106,10 @@ public class IncidentManagerTest
         check("Lowercase closed critical incident returns no priority message", criticalIncident.getPriorityMessage().equals(""));
         
         criticalIncident.setStatus("Open");
-        check("Open critical incident returns no priority message", criticalIncident.getPriorityMessage().equals("CRITICAL PRIORITY: This incident is marked as Critical. Immediate attention is required."));
+        check("Open critical incident returns a priority message", criticalIncident.getPriorityMessage().equals("CRITICAL PRIORITY: This incident is marked as Critical. Immediate attention is required."));
 
         criticalIncident.setStatus("open");
-        check("Lowercase open critical incident returns no priority message", criticalIncident.getPriorityMessage().equals("CRITICAL PRIORITY: This incident is marked as Critical. Immediate attention is required."));
+        check("Lowercase open critical incident returns a priority message", criticalIncident.getPriorityMessage().equals("CRITICAL PRIORITY: This incident is marked as Critical. Immediate attention is required."));
 
         check("Regular incident returns non-critical message", regularIncident.getPriorityMessage().equals(""));
         check("Critical incident returns critical message", criticalIncident.getPriorityMessage().equals("CRITICAL PRIORITY: This incident is marked as Critical. Immediate attention is required."));

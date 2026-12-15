@@ -4,8 +4,15 @@ import java.util.Scanner;
 import model.Incident;
 import model.CriticalIncident;
 
+// IncidentLogger handles the console interaction: greeting the user, collecting input, displaying the menu and calling the manager or model.
+// IncidentManager handles the stored incidents, keeping menu input separate from incident storage and searching.
+
 public class IncidentLogger
 {
+
+    // main() collects the user's details first, then repeats the menu until the user exits.
+    // Each menu option is handled by its own method so main() stays readable.
+    
     public static void main(String[] args)
     {
         Scanner scanner = new Scanner(System.in);
@@ -15,20 +22,27 @@ public class IncidentLogger
         System.out.println("------------------------");
         System.out.println("Before the program can be accessed, you are required to provide some further details.");
 
+        // readInput() is reused so required text fields use the same blank input checks rather than each prompt implementing them separately.
+
         System.out.println();
         String fullName = readInput(scanner, "Please enter your full name: ");
-
         String companyName = readInput(scanner, "Where do you work? ");
-        
+
+        // Keeping the prompt in a variable allows readInteger() to repeat the same question if the entry is not a whole number.
+
         String yearsQuestion = "How many years have you worked for " + companyName + "? ";
 
         int yearsWorked = readInteger(scanner, yearsQuestion);
+
+        // This separate check repeats the input until it is zero or greater. A negative numeric value is invalid.
         
         while (yearsWorked < 0)
         {
             System.out.println("Years worked cannot be negative.");
             yearsWorked = readInteger(scanner, yearsQuestion);
         }
+
+        // The singular/plural choice keeps the welcome message grammatically correct for one year while using the same output statement.
 
         String yearWord = "years";
         if (yearsWorked == 1)
@@ -38,6 +52,9 @@ public class IncidentLogger
         
         System.out.println();
         System.out.println("User information has been successfully verified. "+ fullName + " has been working at "+ companyName + " for " + yearsWorked + " " + yearWord + ". " + "Authentication passed." + " " + "Welcome to the program " + fullName + ".");
+
+        // The reply determines whether the menu runs again.
+        // The menu continues for a 'yes' response and stops when the user chooses exit or answers 'no'.
         
         String reply = "yes";
 
@@ -56,6 +73,8 @@ public class IncidentLogger
             System.out.println();
             System.out.print("Enter your choice (1-6): ");
             String choice = scanner.nextLine();
+
+            // The loop repeats until one of the six valid options is entered, so the if/else chain below never has to handle unexpected input.
             
             while (!choice.equals("1") && !choice.equals("2") && !choice.equals("3") && !choice.equals("4") && !choice.equals("5") && !choice.equals("6"))
             {
@@ -63,6 +82,9 @@ public class IncidentLogger
                 System.out.print("Enter choice: ");
                 choice = scanner.nextLine();
             }
+
+            // Each validated menu choice calls the method or manager operation responsible for that task.
+            // This keeps the menu's selection logic separate from the task implementation.
             
             if (choice.equals("1"))
             {
@@ -90,6 +112,9 @@ public class IncidentLogger
             {
                 reply = "no";
             }
+
+            // Exit skips the return question because the user has already asked to leave.
+            // Other options ask whether to repeat the menu and validate the response before the loop condition uses it.
             
             if (!choice.equals("6"))
             {
@@ -108,6 +133,9 @@ public class IncidentLogger
         scanner.close();
     }
 
+    // This method checks capacity before asking for incident details, so the user is not prompted for information that cannot be stored.
+    // The method creates a CriticalIncident for critical severity, so both incident types can then be passed to IncidentManager through the shared Incident type.
+
     private static void addIncident(Scanner scanner, IncidentManager incidentManager)
     {
         if (incidentManager.isFull())    
@@ -121,6 +149,9 @@ public class IncidentLogger
         
             System.out.print("Severity (Low, Medium, High, Critical): ");
             String severity = scanner.nextLine();
+
+            // Only the listed severity spellings are accepted.
+            // Validating here stops any other spelling reaching those comparisons and being treated as non-critical by mistake.
         
             while (!severity.equals("Low") && !severity.equals("low") &&!severity.equals("Medium") && !severity.equals("medium") && !severity.equals("High") && !severity.equals("high") &&!severity.equals("Critical") && !severity.equals("critical"))
             {
@@ -131,6 +162,9 @@ public class IncidentLogger
             
             String date = readInput(scanner, "Date: ");
             String status = readStatus(scanner);
+
+            // The variable uses the parent type Incident so it can refer to either a regular Incident or CriticalIncident.
+            // The object created here determines its priority message behaviour.
             
             Incident incident;
             
@@ -143,6 +177,9 @@ public class IncidentLogger
                 incident = new Incident(id, type, severity, date, status);
             }
 
+            // The manager confirms whether incident storage was successful.
+            // This check keeps the success message tied to an actual successful add.
+
             if (incidentManager.addIncident(incident))
             {
                 System.out.println("Incident successfully logged with ID: " + id + ".");
@@ -153,6 +190,9 @@ public class IncidentLogger
             }
         }
     }
+
+    // Searching is not attempted when the manager is empty.
+    // readInput() ensures the search term is not blank before the manager checks the stored incident types.
 
     private static void searchByType(Scanner scanner, IncidentManager incidentManager)
     {
@@ -169,6 +209,9 @@ public class IncidentLogger
         }
     }
 
+    // This check confirms the next entry is a whole number before it is read.
+    // If it isn't, nextLine() removes that entry so the user can try again.
+
     private static int readInteger(Scanner scanner, String question)
     {
         System.out.print(question);
@@ -183,11 +226,18 @@ public class IncidentLogger
         }
 
         int number = scanner.nextInt();
+
+        // nextInt() leaves the newline from the Enter key in the input.
+        // Reading it here stops the next nextLine() call from returning an empty string.
+
         scanner.nextLine();
 
         return number;
     }
 
+    // This shared input method rejects empty answers for required text fields.
+    // Trimming the returned value also removes spaces at either end.
+    
     private static String readInput(Scanner scanner, String prompt)
     {
         System.out.print(prompt);
@@ -201,6 +251,9 @@ public class IncidentLogger
 
         return input.trim();
     }
+
+    // The ID is checked before asking for a new status.
+    // This avoids prompting for a value that cannot be applied when the requested incident does not exist.
 
     private static void updateIncidentStatus(Scanner scanner, IncidentManager incidentManager)
     {
@@ -220,6 +273,9 @@ public class IncidentLogger
             {
                 String status = readStatus(scanner);
 
+                // incidentExists() has already confirmed the ID, so this update should always succeed.
+                // The check is kept so the success message is only shown when the update actually happened.
+
                 if (incidentManager.updateIncidentStatus(id, status))
                 {
                     System.out.println("Incident ID " + id + " status updated to: " + status);
@@ -227,6 +283,9 @@ public class IncidentLogger
             }
         }
     }
+
+    // Restricting status values to the options used by the program keeps status checks consistent.
+    // This includes the active and closed incident rules used elsewhere.
     
     private static String readStatus(Scanner scanner)
     {

@@ -72,7 +72,7 @@ public class IncidentTest
 
     // Each test group is called explicitly. 
     // All test methods are added here to ensure the test program will run.
-    // The totals are printed last so the overall result is visible without reading every indvidual line.
+    // The totals are printed last so the overall result is visible without reading every individual line.
     public static void main(String[] args)
     {
         constructorStoresInputCorrectly();

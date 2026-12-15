@@ -61,11 +61,10 @@ public class Incident
     {
         return "ID: " + id +  " - " + "Type: " + type + " | Severity: " + severity + " | Date: " + date + " | Status: " + status;
     }
-
-    public boolean isCritical()
-
+    
     // Checks the severity to decide whether the incident counts as critical.
-
+    
+    public boolean isCritical()
     {
         return severity.equals("Critical") || severity.equals("critical");
     }
