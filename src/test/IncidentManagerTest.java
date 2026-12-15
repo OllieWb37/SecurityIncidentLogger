@@ -4,10 +4,23 @@ import app.IncidentManager;
 import model.CriticalIncident;
 import model.Incident;
 
+// This class checks the incident manager and incident classes without needing to enter data through the program's menu.
+// Each test creates its own manager or incidents so the results do not depend on records left over from another test.
+// No testing framework is used, so the tests are plain static methods that report through a shared check() method.
+// These tests cover adding, searching, capacity limits, priority messages and status updates.
+
 public class IncidentManagerTest 
 {
+
+    // These counters summarise the results from all checks.
+    // They are static so every test method adds to the same totals, which lets main() print one final summary.
+
     static int passed = 0;
     static int failed = 0;
+
+    // A shared check method keeps the result-counting and output consistent.
+    // Each test gives it a description and a condition that should be true.
+    // Keeping this logic in one place means a change to the output format only has to be made once.
 
     static void check(String description, boolean condition)
     {
@@ -23,6 +36,10 @@ public class IncidentManagerTest
         }
     }
 
+    // These checks verify that adding one incident changes the manager's stored count and next ID as expected.
+    // A fresh manager makes the expected starting values predictable.
+    // The next ID is checked as well as the count because the logger uses it to assign IDs to new incidents.
+
     static void incidentManagerAddsIncident()
     {
         IncidentManager manager = new IncidentManager();
@@ -33,6 +50,10 @@ public class IncidentManagerTest
         check ("Next incident ID increases correctly after adding an incident", manager.getNextIncidentID() == 2);
     }
 
+    // Search checks cover a matching type, a type with no match, and a match written with different capitalisation.
+    // This verifies both the result returned by searchByType() and its case-insensitive comparison.
+    // The no match case is tested separately because a method that always returned true would pass the first check alone.
+
     static void incidentManagerSearchesByType()
     {
         IncidentManager manager = new IncidentManager();
@@ -42,6 +63,12 @@ public class IncidentManagerTest
         check("Search by type returns false for non-existing type", !manager.searchByType("Malware"));
         check("Search by type ignores capitalisation", manager.searchByType("DATA BREACH"));
     }
+
+    // The manager has a capacity of five incidents. Filling it first allows this test to check the boundary case.
+    // A sixth incident is rejected and the count remains at 5.
+    // The sixth incident deliberately uses a different type, severity and status from the first five, so it cannot be mistaken for one of them.
+    // Checking the count afterwards proves the rejected incident was not stored.
+    // Without that check, addIncident() could return false but still overwrite or add data.
 
     static void incidentManagerRejectsIncidentWhenFull()
     {
@@ -60,6 +87,11 @@ public class IncidentManagerTest
         check("IncidentManager does not add a sixth incident when full", !manager.addIncident(sixthIncident));
         check ("Incident count remains 5 after attempting to add a sixth incident", manager.getIncidentCount() == 5);
     }
+
+    // The critical incident is stored in an Incident variable.
+    // This checks that calls to getPriorityMessage() use the behaviour of the actual object, including how its status affects the message.
+    // A regular incident is included to show that the base class returns no priority message, so only critical incidents that are still open or pending trigger an alert.
+    // Both capitalisations of "open" and "closed" are tested because the logger accepts either form of status input.
 
     static void priorityMessageIsReturnedForCriticalIncident()
     {
@@ -83,6 +115,8 @@ public class IncidentManagerTest
         check("Critical incident returns critical message", criticalIncident.getPriorityMessage().equals("CRITICAL PRIORITY: This incident is marked as Critical. Immediate attention is required."));
     }
 
+    // These checks establish the manager's starting boundary conditions: it contains no incidents, is not full and will assign 'ID: 1' next.
+
     static void incidentManagerStartsEmpty()
     {
         IncidentManager manager = new IncidentManager();
@@ -91,6 +125,9 @@ public class IncidentManagerTest
         check ("IncidentManager is not full when empty", !manager.isFull());
         check ("Next incident ID will be 1", manager.getNextIncidentID() == 1);
     }
+
+    // This checks both the update result and the incident object itself.
+    // The unknown ID check verifies that the manager reports failure when there is no matching incident to change.
 
     static void incidentManagerUpdatesStatus()
     {
@@ -103,6 +140,9 @@ public class IncidentManagerTest
         check("Updated status is stored", incident.getStatus().equals("Closed"));
         check("Incident status does not update for a non-existing ID", !manager.updateIncidentStatus(99, "Closed"));
     }
+
+    // Calling each test method here runs the full set and then reports the combined pass/fail totals.
+    // The totals are printed last so the overall result is visible without reading every individual line.
 
     public static void main(String[] args)
     {

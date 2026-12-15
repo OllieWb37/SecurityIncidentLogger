@@ -50,15 +50,16 @@ public class IncidentLogger
             System.out.println("2. View logged incidents");
             System.out.println("3. Search incidents by type");
             System.out.println("4. Update incident status");
-            System.out.println("5. Exit");
+            System.out.println("5. Save incidents to file");
+            System.out.println("6. Exit");
 
             System.out.println();
-            System.out.print("Enter your choice (1-5): ");
+            System.out.print("Enter your choice (1-6): ");
             String choice = scanner.nextLine();
             
-            while (!choice.equals("1") && !choice.equals("2") && !choice.equals("3") && !choice.equals("4") && !choice.equals("5"))
+            while (!choice.equals("1") && !choice.equals("2") && !choice.equals("3") && !choice.equals("4") && !choice.equals("5") && !choice.equals("6"))
             {
-                System.out.println("Invalid input. Please enter a number between 1 and 5.");
+                System.out.println("Invalid input. Please enter a number between 1 and 6.");
                 System.out.print("Enter choice: ");
                 choice = scanner.nextLine();
             }
@@ -82,10 +83,15 @@ public class IncidentLogger
 
             else if (choice.equals("5"))
             {
+                incidentManager.saveIncidentsToFile();
+            }
+
+            else if (choice.equals("6"))
+            {
                 reply = "no";
             }
             
-            if (!choice.equals("5"))
+            if (!choice.equals("6"))
             {
                 System.out.print("Return to the menu? ");
                 reply = scanner.nextLine();

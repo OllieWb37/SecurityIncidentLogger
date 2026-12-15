@@ -1,5 +1,7 @@
 package app;
 
+import java.io.FileWriter;
+import java.io.IOException;
 import model.Incident;
 
 public class IncidentManager 
@@ -131,4 +133,82 @@ public class IncidentManager
         }
         return false;
     }
+
+public void saveIncidentsToFile()
+{
+   if (incidentCount == 0)
+    {
+        System.out.println("No incidents have been logged.");
+        return;
+    }
+    
+    FileWriter writer = null;
+
+    try
+    {
+        writer = new FileWriter("incidents.txt");
+
+        for (int i = 0; i < incidentCount; i++)
+        {
+            if (incidents[i].isCritical() && (incidents[i].getStatus().equals("Open") || incidents[i].getStatus().equals("open") || incidents[i].getStatus().equals("Pending") || incidents[i].getStatus().equals("pending")))
+            {
+                writeIncidentToFile(writer, incidents[i]);
+            }
+        }
+
+        for (int i = 0; i < incidentCount; i++)
+        {
+            if (!(incidents[i].isCritical() && (incidents[i].getStatus().equals("Open") || incidents[i].getStatus().equals("open") || incidents[i].getStatus().equals("Pending") || incidents[i].getStatus().equals("pending"))))
+            {
+                writeIncidentToFile(writer, incidents[i]);
+            }
+        }
+
+        writer.close();
+        writer = null;
+
+        System.out.println("Incidents successfully saved to incidents.txt");
+    }
+
+    catch (IOException e)
+    {
+        System.out.println("There was a problem saving the incident(s) to the text file.");
+    }
+    finally
+    {
+        if (writer != null)
+        {
+            try
+            {
+                writer.close();
+            }
+            catch (IOException e)
+            {
+                System.out.println("There was a problem closing the file.");
+            }
+        }
+    }
 }
+
+    private void writeIncidentToFile(FileWriter writer, Incident incident) throws IOException
+    {
+        writer.write(incident.toString());
+        String priorityMessage = incident.getPriorityMessage();
+        
+        if (!priorityMessage.equals(""))
+        {
+            writer.write(" | ");
+            writer.write(priorityMessage);
+        }
+        
+        writer.write(System.lineSeparator());
+    }
+}
+
+    
+
+        
+    
+
+
+ 
